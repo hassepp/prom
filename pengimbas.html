@@ -42,6 +42,7 @@ body{color:#fff8e6;font-family:Outfit,system-ui,sans-serif}
   <button id="mula">Buka kamera</button>
   <div id="kamera"></div>
   <div id="mesej" role="status"></div>
+  <p><a id="kembali" style="color:#f8e2a0">Kembali ke app petugas</a></p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
@@ -64,6 +65,12 @@ function proses(teks){
     .catch(function(){ mesej('Tidak dapat hubungi pelayan. Semak internet dan URL_APP.', '#b3261e'); })
     .then(function(){ setTimeout(function(){ sibuk = false; }, 3000); });
 }
+if(location.hash){
+  $('pin').value = decodeURIComponent(location.hash.slice(1));
+  $('pin').hidden = true;
+  history.replaceState(null, '', location.pathname);
+}
+$('kembali').href = URL_APP;
 $('mula').onclick = function(){
   if(kamera) return;
   if(!$('pin').value) return mesej('Isi PIN dahulu', '#b25e00');
