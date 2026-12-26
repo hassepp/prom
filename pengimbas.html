@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pengimbas Prom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,sans-serif;background:#1d1b4b;color:#fff;text-align:center}
@@ -12,6 +13,26 @@ input,button{font:inherit;width:100%;padding:12px;border-radius:10px;margin-top:
 button{background:#f6d37a;color:#1d1b4b;font-weight:600}
 #kamera{margin-top:12px}
 #mesej{padding:18px;border-radius:14px;margin-top:12px;font-size:1.2rem;font-weight:600}
+
+/* Tema malam gala */
+body{color:#2a1240;background:#160826 repeating-conic-gradient(from 0deg at 50% -40px,#e8c36a14 0 5deg,transparent 5deg 15deg);background-attachment:fixed}
+h1,h2{font-family:Cinzel,Georgia,serif}
+h1{color:#f3d58a;letter-spacing:.04em;line-height:1.25;text-shadow:0 0 18px #e8c36a66;padding-bottom:14px;background:linear-gradient(90deg,transparent,#e8c36a,transparent) bottom/80% 2px no-repeat}
+.kad{background:#fffaf0;border-radius:6px;border:2px solid #c99b3f;outline:1px solid #c99b3f;outline-offset:5px;margin-bottom:20px;box-shadow:0 18px 40px #0008}
+input{background:#fff;border:1px solid #cdb67f;border-radius:4px;color:#2a1240}
+button{border-radius:4px;background:linear-gradient(135deg,#f8e2a0,#d4a646);color:#2a1240}
+button:hover:not(:disabled){filter:brightness(1.08)}
+.lain,nav button{background:#3d1a5c;color:#f8e2a0}
+nav button.aktif{background:linear-gradient(135deg,#f8e2a0,#d4a646);color:#2a1240}
+:focus-visible{outline:3px solid #b0388a}
+fieldset,.tetamu{border-color:#d9c28b;border-radius:4px}
+.stat b{font-family:Cinzel,serif;color:#7a1f5c}
+#qr img,#qr canvas,.tiket canvas,.tiket img{padding:12px;background:#fff}
+.tiket{border-top:2px dashed #c99b3f}
+#kamera video{border:2px solid #e8c36a;border-radius:6px}
+body{color:#fff8e6;font-family:Outfit,system-ui,sans-serif}
+#mesej{color:#fff}
+#mesej:empty{display:none}
 </style>
 </head>
 <body>
@@ -24,7 +45,7 @@ button{background:#f6d37a;color:#1d1b4b;font-weight:600}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
-var URL_APP = 'https://script.google.com/macros/s/AKfycbzAxddFB51LhQOwM3n_u0BQLm64x8c0TQ09H2F-ZSvF_sviTt7Aw4OvUt0d02gCrSZe/exec';
+var URL_APP = 'https://script.google.com/macros/s/AKfycbwJjxKIUS-gFotsQ9l_ZqtJT9B_aZEOTTp_q07u2ZcE0lA_SFfpOjW2o_cgT7iv7TLzVg/exec';
 var kamera, sibuk = false;
 function $(id){ return document.getElementById(id); }
 function mesej(t, w){ $('mesej').textContent = t; $('mesej').style.background = w || '#34317a'; }
