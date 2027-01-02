@@ -39,6 +39,9 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;color:#e9c440}
 input{background:#fdf8e8;color:#0b2a1e;border:1px solid #e9c440;border-radius:2px}
 button{border-radius:2px;background:linear-gradient(135deg,#ffe58a,#d9ac2b);color:#08251a}
 #kamera video{border:1px solid #e9c440;border-radius:2px}
+main{max-width:640px;padding:10px}
+#kamera video{width:100%!important}
+#mesej{font-size:1.6rem;padding:26px 16px;position:sticky;bottom:8px}
 </style>
 </head>
 <body>
@@ -52,10 +55,16 @@ button{border-radius:2px;background:linear-gradient(135deg,#ffe58a,#d9ac2b);colo
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
-var URL_APP = 'https://script.google.com/macros/s/AKfycbxR6y7wF_MYottVKBK8oD9Dc0I0bojd1SBGkFm_JId5eW9Fmpo3DzpYk1SuEYMFu34ILQ/exec';
+var URL_APP = 'https://script.google.com/macros/s/AKfycbwn3AnnM43-j1edGhdgI9yx5O4ev1-RTZ0ZArMENb7DiKn1SiFo9ZTUIEC0-LNWWOUaDQ/exec';
 var kamera, sibuk = false;
 function $(id){ return document.getElementById(id); }
 function mesej(t, w){ $('mesej').textContent = t; $('mesej').style.background = w || '#34317a'; }
+var audio;
+function bip(nada){
+  if(!audio) return;
+  var o = audio.createOscillator(); o.frequency.value = nada; o.connect(audio.destination);
+  o.start(); o.stop(audio.currentTime + 0.18);
+}
 function proses(teks){
   if(sibuk) return;
   sibuk = true; mesej('Menyemak…');
@@ -64,6 +73,7 @@ function proses(teks){
     .then(function(r){ return r.json(); })
     .then(function(h){
       var t = h.tetamu;
+      bip(h.jenis === 'ok' ? 1200 : 300);
       if(h.jenis === 'ok') mesej('Selamat datang, ' + t.nama + (t.kategori ? ' (' + t.kategori + ')' : ''), '#1b7f3b');
       else if(h.jenis === 'ulang') mesej(t.nama + ' sudah didaftarkan pada ' + t.masa, '#b25e00');
       else mesej(h.mesej || 'Tiket tidak sah', '#b3261e');
@@ -80,8 +90,10 @@ $('kembali').href = URL_APP;
 $('mula').onclick = function(){
   if(kamera) return;
   if(!$('pin').value) return mesej('Isi PIN dahulu', '#b25e00');
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(AC && !audio) audio = new AC();
   kamera = new Html5Qrcode('kamera');
-  kamera.start({facingMode:'environment'}, {fps:10, qrbox:220}, proses)
+  kamera.start({facingMode:'environment'}, {fps:10, qrbox:function(w,h){ var n = Math.floor(Math.min(w,h) * 0.85); return {width:n, height:n}; }}, proses)
     .catch(function(e){ kamera = null; mesej('Kamera gagal dibuka: ' + e, '#b3261e'); });
 };
 </script>
