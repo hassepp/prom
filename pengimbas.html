@@ -46,7 +46,7 @@ body{color:#fff8e6;font-family:Outfit,system-ui,sans-serif}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
-var URL_APP = 'https://script.google.com/macros/s/AKfycbyfsbYu3tbRRXBxR3RHxtq97Zf1TgkrvY6K5D6zgt9yvZF1ch9s2e-XAPFT6y4RnYHBbQ/exec';
+var URL_APP = 'https://script.google.com/macros/s/AKfycbzVd3SlVTwHhfOlqhDjiQkVlR21AqBx-2IH2fypNcjS7mz_KT_DA2auz_Q8CBXYg0BhuQ/exec';
 var kamera, sibuk = false;
 function $(id){ return document.getElementById(id); }
 function mesej(t, w){ $('mesej').textContent = t; $('mesej').style.background = w || '#34317a'; }
@@ -58,7 +58,7 @@ function proses(teks){
     .then(function(r){ return r.json(); })
     .then(function(h){
       var t = h.tetamu;
-      if(h.jenis === 'ok') mesej('Selamat datang, ' + t.nama + (t.meja ? '. Meja ' + t.meja : ''), '#1b7f3b');
+      if(h.jenis === 'ok') mesej('Selamat datang, ' + t.nama + (t.kategori ? ' (' + t.kategori + ')' : ''), '#1b7f3b');
       else if(h.jenis === 'ulang') mesej(t.nama + ' sudah didaftarkan pada ' + t.masa, '#b25e00');
       else mesej(h.mesej || 'Tiket tidak sah', '#b3261e');
     })
