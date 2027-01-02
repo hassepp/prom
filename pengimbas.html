@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pengimbas Prom</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,sans-serif;background:#1d1b4b;color:#fff;text-align:center}
@@ -33,6 +34,11 @@ fieldset,.tetamu{border-color:#d9c28b;border-radius:4px}
 body{color:#fff8e6;font-family:Outfit,system-ui,sans-serif}
 #mesej{color:#fff}
 #mesej:empty{display:none}
+body{color:#fdf8e8;font-family:'EB Garamond',Georgia,serif;background:radial-gradient(ellipse at 50% 0,#0f3d2c,#06150f 55%,#010403) fixed;min-height:100vh}
+h1{font-family:'Cormorant Garamond',Georgia,serif;color:#e9c440}
+input{background:#fdf8e8;color:#0b2a1e;border:1px solid #e9c440;border-radius:2px}
+button{border-radius:2px;background:linear-gradient(135deg,#ffe58a,#d9ac2b);color:#08251a}
+#kamera video{border:1px solid #e9c440;border-radius:2px}
 </style>
 </head>
 <body>
@@ -46,7 +52,7 @@ body{color:#fff8e6;font-family:Outfit,system-ui,sans-serif}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
-var URL_APP = 'https://script.google.com/macros/s/AKfycbz0Sb_2qiGvBa_gRieADVaNDTJSBhgo20If595XOk-QfGjkztBPBiXCy5pkf2e2jnq6Fg/exec';
+var URL_APP = 'https://script.google.com/macros/s/AKfycbxR6y7wF_MYottVKBK8oD9Dc0I0bojd1SBGkFm_JId5eW9Fmpo3DzpYk1SuEYMFu34ILQ/exec';
 var kamera, sibuk = false;
 function $(id){ return document.getElementById(id); }
 function mesej(t, w){ $('mesej').textContent = t; $('mesej').style.background = w || '#34317a'; }
